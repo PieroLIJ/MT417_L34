@@ -1,0 +1,15 @@
+oyente,senal,condicion,nota
+MA,transitorios,lame_64,82
+MA,transitorios,propio_96,87
+MA,transitorios,propio_128,69
+MA,transitorios,propio_192,84
+MA,transitorios,ancla,5
+MA,transitorios,referencia,72
+MA,transitorios,propio_64,90
+MA,musica,ancla,3
+MA,musica,lame_64,90
+MA,musica,propio_64,77
+MA,musica,propio_128,93
+MA,musica,referencia,75
+MA,musica,propio_192,89
+MA,musica,propio_96,91

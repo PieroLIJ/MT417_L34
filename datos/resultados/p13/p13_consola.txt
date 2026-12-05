@@ -1,0 +1,155 @@
+PROBLEMA 13(b): DWT por lifting, J = 5, tramas de 1024 muestras
+ haar  error de reconstruccion 6.66e-16 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 7.07e-01
+ db2   error de reconstruccion 1.58e-15 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 6.59e-13
+
+PROBLEMA 13(c): bandas a fs = 16000 Hz
+{Error using <a href="matlab:matlab.internal.language.introspective.errorDocCallback('mrdivide')" style="font-weight:bold"> / </a>
+Matrix dimensions must agree.
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('problema13', 'C:\Users\PC\Desktop\MT417_L34\parte2_firmware\matlab\problema13.m', 26)" style="font-weight:bold">problema13</a> (<a href="matlab: opentoline('C:\Users\PC\Desktop\MT417_L34\parte2_firmware\matlab\problema13.m',26,0)">line 26</a>)
+f = FS/2.^(1:J+1);
+} 
+problema13
+PROBLEMA 13(b): DWT por lifting, J = 5, tramas de 1024 muestras
+ haar  error de reconstruccion 6.66e-16 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 7.07e-01
+ db2   error de reconstruccion 1.58e-15 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 6.59e-13
+
+PROBLEMA 13(c): bandas a fs = 16000 Hz
+  d1 :   4000 -   8000 Hz  (512 coef/trama)
+  d2 :   2000 -   4000 Hz  (256 coef/trama)
+  d3 :   1000 -   2000 Hz  (128 coef/trama)
+  d4 :    500 -   1000 Hz  (64 coef/trama)
+  d5 :    250 -    500 Hz  (32 coef/trama)
+  a5 :      0 -    250 Hz  (32 coef/trama)
+ Aporte medio de cada banda a la potencia de la trama (musica.wav, db2):
+  a5 :  -22.2 dB  (31.9 % de la potencia)
+  d5 :  -26.2 dB  (12.9 % de la potencia)
+  d4 :  -26.7 dB  (11.4 % de la potencia)
+  d3 :  -24.7 dB  (17.9 % de la potencia)
+  d2 :  -24.8 dB  (17.6 % de la potencia)
+  d1 :  -28.1 dB  (8.3 % de la potencia)
+
+PROBLEMA 13(d): voz.wav + ruido blanco, SNR de entrada 10.0 dB, umbral universal, tramas de 1024 con solapamiento 50 % (Hann)
+  Haar + umbral suave : SNR 13.32 dB
+  db2  + umbral suave : SNR 14.12 dB
+  pasa-bajos Butterworth 4 (mejor fc = 4000 Hz) : SNR 11.50 dB
+
+PROBLEMA 13(e): voz.wav
+  coder        paso       kbps     SNR dB
+  haar       0.0003       91.6      47.91
+  haar       0.0005       77.2      42.52
+  haar       0.0009       62.5      37.33
+  haar       0.0016       47.5      32.01
+  haar       0.0029       32.7      26.94
+  haar       0.0054       20.2      22.66
+  haar       0.0100       11.8      18.94
+  haar       0.0185        6.5      15.55
+  haar       0.0341        3.4      12.41
+  haar       0.0631        1.6       9.49
+  db2        0.0003       83.8      47.92
+  db2        0.0005       69.2      42.61
+  db2        0.0009       54.4      37.33
+  db2        0.0016       39.5      32.18
+  db2        0.0029       26.1      27.63
+  db2        0.0054       16.6      23.69
+  db2        0.0100       10.1      20.00
+  db2        0.0185        5.9      16.46
+  db2        0.0341        3.2      13.13
+  db2        0.0631        1.6       9.99
+  ADPCM           -       64.9      34.28
+
+PROBLEMA 13(e): musica.wav
+  coder        paso       kbps     SNR dB
+  haar       0.0003      168.7      63.88
+  haar       0.0005      155.3      58.53
+  haar       0.0009      141.6      53.22
+  haar       0.0016      127.7      47.88
+  haar       0.0029      113.7      42.54
+  haar       0.0054       99.5      37.21
+  haar       0.0100       85.2      31.88
+  haar       0.0185       70.6      26.57
+  haar       0.0341       55.9      21.28
+  haar       0.0631       40.8      15.98
+  db2        0.0003      167.1      63.88
+  db2        0.0005      153.8      58.54
+  db2        0.0009      140.1      53.23
+  db2        0.0016      126.2      47.88
+  db2        0.0029      112.1      42.55
+  db2        0.0054       97.9      37.22
+  db2        0.0100       83.5      31.89
+  db2        0.0185       69.0      26.57
+  db2        0.0341       54.1      21.27
+  db2        0.0631       39.1      16.01
+  ADPCM           -       64.9      16.79
+PROBLEMA 13(b): DWT por lifting, J = 5, tramas de 1024 muestras
+ haar  error de reconstruccion 6.66e-16 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 7.07e-01
+ db2   error de reconstruccion 1.58e-15 | energia coef/senal = 1.000000000000000 | d1 de una rampa (interior): 6.59e-13
+
+PROBLEMA 13(c): bandas a fs = 16000 Hz
+  d1 :   4000 -   8000 Hz  (512 coef/trama)
+  d2 :   2000 -   4000 Hz  (256 coef/trama)
+  d3 :   1000 -   2000 Hz  (128 coef/trama)
+  d4 :    500 -   1000 Hz  (64 coef/trama)
+  d5 :    250 -    500 Hz  (32 coef/trama)
+  a5 :      0 -    250 Hz  (32 coef/trama)
+ Aporte medio de cada banda a la potencia de la trama (musica.wav, db2):
+  a5 :  -22.2 dB  (31.9 % de la potencia)
+  d5 :  -26.2 dB  (12.9 % de la potencia)
+  d4 :  -26.7 dB  (11.4 % de la potencia)
+  d3 :  -24.7 dB  (17.9 % de la potencia)
+  d2 :  -24.8 dB  (17.6 % de la potencia)
+  d1 :  -28.1 dB  (8.3 % de la potencia)
+
+PROBLEMA 13(d): voz.wav + ruido blanco, SNR de entrada 10.0 dB, umbral universal, tramas de 1024 con solapamiento 50 % (Hann)
+  Haar + umbral suave : SNR 13.32 dB
+  db2  + umbral suave : SNR 14.12 dB
+  pasa-bajos Butterworth 4 (mejor fc = 4000 Hz) : SNR 11.50 dB
+
+PROBLEMA 13(e): voz.wav
+  coder        paso       kbps     SNR dB
+  haar       0.0003       91.6      47.91
+  haar       0.0005       77.2      42.52
+  haar       0.0009       62.5      37.33
+  haar       0.0016       47.5      32.01
+  haar       0.0029       32.7      26.94
+  haar       0.0054       20.2      22.66
+  haar       0.0100       11.8      18.94
+  haar       0.0185        6.5      15.55
+  haar       0.0341        3.4      12.41
+  haar       0.0631        1.6       9.49
+  db2        0.0003       83.8      47.92
+  db2        0.0005       69.2      42.61
+  db2        0.0009       54.4      37.33
+  db2        0.0016       39.5      32.18
+  db2        0.0029       26.1      27.63
+  db2        0.0054       16.6      23.69
+  db2        0.0100       10.1      20.00
+  db2        0.0185        5.9      16.46
+  db2        0.0341        3.2      13.13
+  db2        0.0631        1.6       9.99
+  ADPCM           -       64.9      34.28
+
+PROBLEMA 13(e): musica.wav
+  coder        paso       kbps     SNR dB
+  haar       0.0003      168.7      63.88
+  haar       0.0005      155.3      58.53
+  haar       0.0009      141.6      53.22
+  haar       0.0016      127.7      47.88
+  haar       0.0029      113.7      42.54
+  haar       0.0054       99.5      37.21
+  haar       0.0100       85.2      31.88
+  haar       0.0185       70.6      26.57
+  haar       0.0341       55.9      21.28
+  haar       0.0631       40.8      15.98
+  db2        0.0003      167.1      63.88
+  db2        0.0005      153.8      58.54
+  db2        0.0009      140.1      53.23
+  db2        0.0016      126.2      47.88
+  db2        0.0029      112.1      42.55
+  db2        0.0054       97.9      37.22
+  db2        0.0100       83.5      31.89
+  db2        0.0185       69.0      26.57
+  db2        0.0341       54.1      21.27
+  db2        0.0631       39.1      16.01
+  ADPCM           -       64.9      16.79
+  MP3 (Parte I, 44.1 kHz, ancho completo): 64 kbps = 1.45 bits/muestra -> 16.64 dB | 96 kbps = 2.18 bits/muestra -> 24.72 dB | 128 kbps = 2.90 bits/muestra -> 29.83 dB | 192 kbps = 4.35 bits/muestra -> 37.40 dB | 

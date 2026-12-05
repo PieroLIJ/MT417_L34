@@ -1,0 +1,52 @@
+PROBLEMA 8(a): filtros IIR de segundo orden, fs = 16000 Hz
+Forma: H(z) = (b0 + b1 z^-1 + b2 z^-2) / (1 + a1 z^-1 + a2 z^-2)
+Ecuacion en diferencias: y[n] = b0 x[n] + b1 x[n-1] + b2 x[n-2] - a1 y[n-1] - a2 y[n-2]
+
+--- 1) Paso-bajo Butterworth 2do orden, fc = 2 kHz ---
+b = [0.09763107  0.19526215  0.09763107]
+a = [1  -0.94280904  0.33333333]
+y[n] = 0.097631 x[n] +0.195262 x[n-1] +0.097631 x[n-2] +0.942809 y[n-1] -0.333333 y[n-2]
+
+--- 2) Paso-alto Chebyshev I 2do orden, 1 dB, fc = 300 Hz ---
+b = [0.83932044  -1.67864088  0.83932044]
+a = [1  -1.87752472  0.88940736]
+y[n] = 0.839320 x[n] -1.678641 x[n-1] +0.839320 x[n-2] +1.877525 y[n-1] -0.889407 y[n-2]
+
+--- 3) Paso-banda, f0 = 1 kHz, Q = 2 ---
+b = [0.08731715  0.00000000  -0.08731715]
+a = [1  -1.68641801  0.82536570]
+y[n] = 0.087317 x[n] +0.000000 x[n-1] -0.087317 x[n-2] +1.686418 y[n-1] -0.825366 y[n-2]
+
+--- 4) Notch (ranura), f0 = 60 Hz, Q = 30 ---
+b = [0.99960749  -1.99866006  0.99960749]
+a = [1  -1.99866006  0.99921498]
+y[n] = 0.999607 x[n] -1.998660 x[n-1] +0.999607 x[n-2] +1.998660 y[n-1] -0.999215 y[n-2]
+
+--- 5) Peaking EQ, f0 = 1 kHz, +6 dB, Q = 1 ---
+b = [1.11873412  -1.62732265  0.64266722]
+a = [1  -1.62732265  0.76140135]
+y[n] = 1.118734 x[n] -1.627323 x[n-1] +0.642667 x[n-2] +1.627323 y[n-1] -0.761401 y[n-2]
+
+--- 6) Low-shelf, f0 = 200 Hz, +6 dB, Q = 1/sqrt(2) ---
+b = [1.01944425  -1.90451790  0.89339760]
+a = [1  -1.90659395  0.91076581]
+y[n] = 1.019444 x[n] -1.904518 x[n-1] +0.893398 x[n-2] +1.906594 y[n-1] -0.910766 y[n-2]
+
+
+Predistorsion (paso-bajo de 2 kHz, |H| en fc):
+  con predistorsion: -3.01 dB (debe ser -3.01 dB)
+  sin predistorsion: -0.32 dB
+
+PROBLEMA 8(c): low-shelf f0 = 200 Hz, +6 dB, Q = 1/sqrt(2)
+ fs (Hz)   radio (dbl)     1 - radio  radio (single)  desv. max (dB)     en f (Hz)
+   16000   0.954340509     4.566e-02     0.954340519       8.669e-05           5.0
+   44100   0.983189191     1.681e-02     0.983189186       4.896e-04           5.0
+
+Al subir fs con f0 fijo, w0 = 2 pi f0/fs -> 0: los polos se pegan a z = 1 (radio -> 1, a1 -> -2, a2 -> 1).
+Una variacion de 1e-7 en a1 o a2 (error del redondeo) mueve mas los polos y la respuesta cerca de f0.
+
+PROBLEMA 8(d): FIR 65 coeficientes (retardo de grupo = 32 muestras = 2.00 ms) y biquad (retardo en DC = 0.71 muestras)
+Biquad Butterworth fc = 4 kHz: b = [0.29289322 0.58578644 0.29289322], a = [1 -0.00000000 0.17157288]
+Atenuacion en 4 kHz: FIR -6.01 dB, biquad -3.01 dB
+
+Cabecera escrita en parte2_firmware/parte2/src/coef_filtros.h

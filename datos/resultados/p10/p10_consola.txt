@@ -1,0 +1,21 @@
+PROBLEMA 10(c): bloque de 256 bytes = 4 de cabecera + 252 de codigos -> 505 muestras por bloque
+ PCM 16 bits: 1010 bytes por bloque -> razon 3.9453 : 1, 4.0554 bits por muestra
+
+PROBLEMA 10(b)/(d)
+ senal                  fs       rho1  Gp opt (dB) Gp IMA (dB)     SNR (dB)     SNRseg
+ musica.wav          44100     0.9598        11.03      10.94        20.69      22.04
+ transitorios.wav    44100     0.8432         5.39       5.04        14.91      26.70
+ tono.wav            44100     0.9899        16.95      16.93        22.48      24.67
+
+ El predictor fijo a = 1 de IMA ADPCM da ganancia (Gp > 1) solo si 2(1 - rho1) < 1, es decir rho1 > 0.5.
+PROBLEMA 10(c): bloque de 256 bytes = 4 de cabecera + 252 de codigos -> 505 muestras por bloque
+ PCM 16 bits: 1010 bytes por bloque -> razon 3.9453 : 1, 4.0554 bits por muestra
+
+PROBLEMA 10(b)/(d)
+ senal                  fs       rho1  Gp opt (dB) Gp IMA (dB)     SNR (dB)     SNRseg
+ musica.wav          44100     0.9598        11.03      10.94        20.69      22.04
+ transitorios.wav    44100     0.8432         5.39       5.04        14.91      26.70
+ tono.wav            44100     0.9899        16.95      16.93        22.48      24.67
+ voz.wav             16000     0.9939        19.12      19.11        33.72      31.66
+
+ El predictor fijo a = 1 de IMA ADPCM da ganancia (Gp > 1) solo si 2(1 - rho1) < 1, es decir rho1 > 0.5.

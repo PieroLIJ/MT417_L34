@@ -1,0 +1,236 @@
+problema1; problema2; problema3; problema4; problema5; problema6
+(a) Diferencia maxima polifasico vs. directo: 2.31e-14
+    Multiplicaciones por muestra de entrada: directo 512, polifasico 80 (reduccion 6.4x)
+(c) Prototipo: f(-3 dB) = 344.7 Hz (fs/128 = 344.5 Hz)
+    Atenuacion minima en banda de rechazo (f >= 689.1 Hz): 95.5 dB
+    Ancho de transicion (-3 dB a -95.5 dB): 342.0 Hz
+    Frontera m=1/m=2 (1378.1 Hz): -3.01 dB y -3.01 dB
+    Subbanda m=1 medida en el centro de m=2 (1722.7 Hz): -104.5 dB
+    Rizado de sum|Hm|^2: 0.0008 dB pico a pico
+(d) Tono de 1 kHz    : subbanda esperada  1, maxima  1, 100.000 % de la energia, fuga -64.6 dB | m=0: -64.6 dB | m=2: -109.2 dB
+(d) Tono de 5 kHz    : subbanda esperada  7, maxima  7, 99.376 % de la energia, fuga -22.0 dB | m=6: -22.0 dB | m=8: -117.4 dB
+(d) Tono de 10.5 kHz : subbanda esperada 15, maxima 15, 98.954 % de la energia, fuga -19.8 dB | m=14: -19.8 dB | m=16: -115.0 dB
+(e) Retardo analisis-sintesis medido: 481 muestras (10.91 ms)
+    Ruido blanco  : SNR de reconstruccion = 84.36 dB
+    Tono de 1 kHz : SNR de reconstruccion = 96.14 dB
+    Suma de tonos : SNR de reconstruccion = 91.95 dB
+(a) z(100)=0.99, z(1000)=8.51, z(10000)=22.42 Bark;  Tq minimo -4.98 dB SPL en 3328 Hz
+    Ancho de las subbandas uniformes en Bark: m=0: 6.30, m=1: 4.33, m=3: 1.78, m=10: 0.55, m=31: 0.05
+    Ancho medio de las 63 particiones: 0.39 Bark (min 0.21, max 0.65)
+    Validacion: max |bval(tabla) - z(f central)| = 0.29 Bark
+(b) Rangos: lineas 0-5 (0 a 215 Hz) con FFT larga; 6-205 (258 a 8829 Hz) con FFT cortas; 206-512: c = 0.4
+    Senoide de 1 kHz (linea 23): c = 1.45e-04
+    Ruido blanco: c medio ponderado por energia (lineas 6-205) = 0.712
+    Fase aleatoria con r = r^: c = |sen(D/2)|, media simulada 0.636 (teorico 2/pi = 0.637)
+    c a partir del cual t_b = 0: exp(-0.299/0.43) = 0.499;  con c = 0.4: t_b = 0.095
+(c)(d) Senoide de 1 kHz, particiones 17 a 21 (base 0):
+    part    e_b        ec_b      ct_b/ec_b   t_b    SNR_b(dB)    n_b        thr_b
+     17  9.390e+08  3.287e+12    0.0001   1.000    29.00   3.476e+09  3.476e+09
+     18  2.050e+12  1.577e+13    0.0001   1.000    29.00   1.632e+10  1.632e+10
+     19  2.429e+13  2.541e+13    0.0001   1.000    29.00   2.560e+10  2.560e+10
+     20  5.066e+10  1.638e+13    0.0001   1.000    29.00   1.552e+10  1.552e+10
+     21  3.535e+08  2.351e+12    0.0001   1.000    29.00   2.083e+09  2.083e+09
+    SMR por banda de factores de escala (dB): 21.0 17.1 20.4 9.4 -6.3 20.2 27.5 -10.1 -25.6 -26.1 -23.2 -17.8 13.7 11.2 8.4 6.3 4.8 -0.1 -8.8 -22.9 -36.8 
+    Ruido blanco: t_b maximo = 0.140, SNR_b minima = 6.00 dB
+    Renormalizacion: norm(tabla)/norm(calculada = 1/sum s3): min 1.39, mediana 1.88, max 2.08
+(e) PE y tipos de bloque (umbral PE > 1800):
+    tono         : PE mediana   539, maxima   569, granulos con ataque   0 de 224; larga 224 inicio 0 corta 0 parada 0
+    musica       : PE mediana   331, maxima  1305, granulos con ataque   0 de 914; larga 914 inicio 0 corta 0 parada 0
+    transitorios : PE mediana   381, maxima  6441, granulos con ataque  89 de 1526; larga 1313 inicio 62 corta 89 parada 62
+(a) IMDCT(MDCT(v)): 1a mitad = v[n] - v[N-1-n] (error 2.8e-14); 2a mitad = v[n] + v[3N-1-n] (error 1.6e-14)
+(b) Frontera a -> b:   max|wa^2+wb^2-1|   max|alias|
+    larga  -> larga       4.4e-16          3.3e-16
+    larga  -> inicio      4.4e-16          3.3e-16
+    inicio -> corta       2.2e-16          4.4e-16
+    corta  -> corta       2.2e-16          4.4e-16
+    corta  -> parada      2.2e-16          4.4e-16
+    parada -> larga       4.4e-16          3.3e-16
+    parada -> inicio      4.4e-16          3.3e-16
+    larga  -> corta       2.7e-01          4.1e-01   <- ilegal: no cumple
+    larga  -> parada      2.7e-01          4.1e-01   <- ilegal: no cumple
+    Cortas entre si (N = 6): max|w^2[n]+w^2[n+6]-1| = 2.2e-16
+    Ida y vuelta con secuencia legal de 20 granulos: error maximo 1.8e-14
+(c) Linea MDCT de maxima energia de un tono en subbanda impar:
+    f0 =  800 Hz (linea esperada 20): inversion = 1 -> linea 20
+    f0 =  800 Hz (linea esperada 20): inversion = 0 -> linea 33
+    f0 = 2300 Hz (linea esperada 60): inversion = 1 -> linea 60
+    f0 = 2300 Hz (linea esperada 60): inversion = 0 -> linea 65
+(d) Mariposas: max|R R^T - I| = 4.4e-16; cs^2 + ca^2 = 1; angulos (grados): -30.96 -28.15 -18.26 -10.48 -5.43 -2.35 -0.81 -0.21 
+    Tono a -150 Hz de la frontera: alias sin mariposas -17.4 dB, con mariposas -26.8 dB
+    Tono a -100 Hz de la frontera: alias sin mariposas -10.4 dB, con mariposas -23.1 dB
+    Tono a  -60 Hz de la frontera: alias sin mariposas -5.9 dB, con mariposas -21.6 dB
+    Tono a  -30 Hz de la frontera: alias sin mariposas -2.9 dB, con mariposas -16.9 dB
+(e) Bloque largo: 38.28 Hz/linea, ventana 26.12 ms, avance 13.06 ms
+    Bloque corto: 114.84 Hz/linea, ventana 8.71 ms, avance 4.35 ms
+    Particiones (Problema 2): FFT larga 43.07 Hz/linea; FFT corta 172.27 Hz/linea
+(f) Codificando transitorios a 64 kbit/s, solo bloques largos y con conmutacion...
+    Retardo total banco + MDCT: 1057 muestras (23.97 ms)
+    SNR global: solo largos 14.60 dB, adaptativo 13.43 dB
+    Ataques detectados: 19. Tipos: 684 largas, 24 inicio, 32 cortas, 24 parada
+    Energia del error en los 10 ms previos al ataque: largos -2.0 dB, adaptativo -2.7 dB -> diferencia 0.7 dB
+(a) Umbral de decision entre 0 y 1: 0.5 + 0.0946 = 0.5946 = 2^(-3/4) = 0.5946
+    escala b   % de ceros   ECM sin desplazar   ECM con 0.0946   mejora (dB)   desplazamiento optimo
+      0.3       81.1        0.07237            0.06410         +0.53           0.090
+      1.0       39.5        0.13117            0.12748         +0.12           0.060
+      3.0       15.3        0.22750            0.23801         -0.20           0.025
+     10.0        4.9        0.41542            0.45000         -0.35           0.010
+(b) Presupuesto 1584 bits/granulo, 229 granulos: binaria 8.0 iteraciones (max 8); lineal 41.1 (max 46); mismo resultado: 1
+(c) Codificando musica a 64 kbit/s (10 s)...
+    musica 64 kbit/s: 64.00 kbit/s, SNR 16.64 dB, 750 bits/granulo, 5.6 iteraciones del lazo externo
+        Parada: sin distorsion 749, todas amplificadas 15, limite de factor de escala 0, silencio 0, max. iteraciones 0
+        Granulos con preflag 70, con scalefac_scale 6, con bandas sobre el umbral al final 15 (de 764)
+    Granulo 270: bandas sobre el umbral 3 -> 0; factores de escala: 3 2 3 3 0 0 1 0 0 0 3 0 0 0 0 0 1 1 2 2 5 ; preflag 1, scalefac_scale 1
+(d) Codificando musica a 128 kbit/s (10 s)...
+    musica 128 kbit/s: 128.00 kbit/s, SNR 29.83 dB, 1584 bits/granulo, 1.0 iteraciones del lazo externo
+        Parada: sin distorsion 763, todas amplificadas 1, limite de factor de escala 0, silencio 0, max. iteraciones 0
+        Granulos con preflag 0, con scalefac_scale 0, con bandas sobre el umbral al final 1 (de 764)
+    Lineas por granulo (media): big_values 350, count1 124, ceros 101
+    tabla   linbits     pares    L media (bits)   entropia H (bits)   redundancia L-H
+      2       0          837       2.337             2.320             0.017
+      3       0         2117       2.700             2.671             0.028
+      5       0          619       2.830             2.720             0.110
+      6       0         8584       3.325             3.294             0.031
+      7       0           55       3.091             2.733             0.358
+      8       0         5746       3.140             3.082             0.058
+      9       0        20112       4.198             4.110             0.088
+     11       0          238       3.777             3.516             0.262
+     12       0        26406       4.856             4.688             0.168
+     15       0        13236       7.070             6.533             0.537
+     24       4        18492       8.219             7.608             0.611
+     25       5        26696       8.220             7.587             0.633
+     26       6         9756       8.124             7.457             0.667
+     27       7          825       7.967             6.930             1.037
+     28       8          108       5.417             2.693             2.724
+     29       9           30       4.567             1.037             3.530
+    count1 A          22799       2.442             2.399             0.043   (por cuadrupla)
+    count1 B            977       4.000             3.904             0.096   (por cuadrupla)
+(e) Musica a 64 kbit/s: scfsi ahorra 7641 bits (20.0 bits/trama); 24.1 % de los bits de factores de escala, 1.333 % del total. Tramas con algun grupo compartido: 99 %
+(e) Musica a 128 kbit/s: scfsi ahorra 65 bits (0.2 bits/trama); 23.0 % de los bits de factores de escala, 0.005 % del total. Tramas con algun grupo compartido: 99 %
+(f) Codificando transitorios a 128 kbit/s (10 s)...
+    transitorios 128 kbit/s: 128.00 kbit/s, SNR 26.90 dB, 1286 bits/granulo, 2.2 iteraciones del lazo externo
+        Parada: sin distorsion 642, todas amplificadas 2, limite de factor de escala 0, silencio 120, max. iteraciones 0
+        Granulos con preflag 0, con scalefac_scale 2, con bandas sobre el umbral al final 2 (de 764)
+    Bits por granulo: media 1286; granulos cortos 2217; granulos largos 1246; maximo 3957 (media disponible 1588)
+    Reserva maxima usada: 4088 bits (limite 4088); bits de relleno: 229963 (18.00 % del archivo)
+(a) Bytes por trama = 144*R/fs = 144*128000/44100 = 417.959 -> 417 bytes, y 418 cuando hay relleno (padding)
+    tono         : 114 tramas, 47648 bytes (esperado 47648), 110 tramas con relleno (96.5 %), tasa 128.002 kbit/s, 3.2 s de computo
+    musica       : 382 tramas, 159661 bytes (esperado 159661), 367 tramas con relleno (96.1 %), tasa 128.000 kbit/s, 3.4 s de computo
+    transitorios : 382 tramas, 159661 bytes (esperado 159661), 367 tramas con relleno (96.1 %), tasa 128.000 kbit/s, 4.9 s de computo
+    Cabecera de la primera trama: FF FB 92 C4
+      sincronia 0xFFF, ID 1 (MPEG-1), capa 1 (01 = III), proteccion 1 (1 = sin CRC), indice de tasa 9 (128 kbit/s),
+      indice de fs 0 (00 = 44.1 kHz), relleno 1, modo 3 (11 = mono), original 1
+    Con CRC-16 (3 s de musica): 114 tramas, errores de CRC detectados al decodificar: 0
+(b)(c) Decodificacion:
+El sistema no puede encontrar la ruta especificada. 
+    tono         : 114 tramas, 131328 muestras, 0.5 s de computo; errores: CRC 0, reserva 0, Huffman 0, sincronia 0
+        Diferencia maxima con la reconstruccion local del codificador: 0.0e+00;  SNR respecto del original: 68.76 dB
+        audioread (decodificador del sistema): fs 44100 Hz, 130800 muestras, desfase -87, SNR entre decodificadores 57.8 dB
+    musica       : 382 tramas, 440064 muestras, 1.7 s de computo; errores: CRC 0, reserva 0, Huffman 0, sincronia 0
+        Diferencia maxima con la reconstruccion local del codificador: 0.0e+00;  SNR respecto del original: 29.83 dB
+        audioread (decodificador del sistema): fs 44100 Hz, 439536 muestras, desfase -528, SNR entre decodificadores 78.8 dB
+    transitorios : 382 tramas, 440064 muestras, 1.5 s de computo; errores: CRC 0, reserva 0, Huffman 0, sincronia 0
+        Diferencia maxima con la reconstruccion local del codificador: 0.0e+00;  SNR respecto del original: 26.90 dB
+        audioread (decodificador del sistema): fs 44100 Hz, 439536 muestras, desfase -528, SNR entre decodificadores 62.6 dB
+    ffmpeg no esta instalado en esta PC: se omite "ffmpeg -v error -i salida.mp3 -f null -".
+(d) Errores de bit en los datos principales de musica_128.mp3:
+    BER 1e-05: 15 bits invertidos; granulos danados 39 de 764 (5.1 %); 2.6 granulos danados por bit; desbordes de Huffman 0; SNR respecto del decodificado sin errores 28.1 dB; pico de salida 0.89
+    BER 1e-04: 138 bits invertidos; granulos danados 299 de 764 (39.1 %); 2.2 granulos danados por bit; desbordes de Huffman 0; SNR respecto del decodificado sin errores 15.9 dB; pico de salida 0.89
+    Archivos para escuchar: musica_128_ber1e-05.wav y musica_128_ber0.0001.wav en C:\Users\PC\Desktop\MT417_L34\parte1_mp3\..\datos\resultados\p5
+Codificando 3 senales a 4 tasas...
+(a) senal          tasa   bytes     PCM 16 bits   razon de compresion   tasa efectiva (kbit/s)
+    tono            64     23824      262656          11.02 : 1             64.001
+    tono            96     35736      262656           7.35 : 1             96.001
+    tono           128     47648      262656           5.51 : 1            128.002
+    tono           192     71472      262656           3.67 : 1            192.003
+    musica          64     79831      880128          11.02 : 1             64.001
+    musica          96    119746      880128           7.35 : 1             96.001
+    musica         128    159661      880128           5.51 : 1            128.000
+    musica         192    239491      880128           3.67 : 1            192.000
+    transitorios    64     79831      880128          11.02 : 1             64.001
+    transitorios    96    119746      880128           7.35 : 1             96.001
+    transitorios   128    159661      880128           5.51 : 1            128.000
+    transitorios   192    239491      880128           3.67 : 1            192.000
+(b) senal          tasa   SNR (dB)   SNR segmentada (dB)   NMR media (dB)   granulos con NMR > 0 (%)
+    tono            64     37.21         40.36              13.55              100.0
+    tono            96     64.31         64.38               4.85               98.6
+    tono           128     68.78         68.83               0.47               56.9
+    tono           192     75.59         75.66              -5.75                0.5
+    musica          64     16.64         16.70              -4.00                1.9
+    musica          96     24.72         24.57              -8.26                0.1
+    musica         128     29.83         29.71             -11.80                0.0
+    musica         192     37.40         37.32             -18.75                0.0
+    transitorios    64     13.42         17.26               4.01               33.7
+    transitorios    96     20.20         23.75               0.22               26.1
+    transitorios   128     26.90         28.86              -3.15               21.6
+    transitorios   192     35.47         36.61              -8.26               13.1
+(c) musica:
+     64 kbit/s: ancho de banda efectivo 16.0 kHz; huecos espectrales sobre 4 kHz: 25.3 % de las celdas con senal
+     96 kbit/s: ancho de banda efectivo 19.5 kHz; huecos espectrales sobre 4 kHz: 20.6 % de las celdas con senal
+    128 kbit/s: ancho de banda efectivo 20.5 kHz; huecos espectrales sobre 4 kHz: 9.4 % de las celdas con senal
+    192 kbit/s: ancho de banda efectivo 20.5 kHz; huecos espectrales sobre 4 kHz: 0.0 % de las celdas con senal
+(c) transitorios:
+     64 kbit/s: ancho de banda efectivo 16.0 kHz; huecos espectrales sobre 4 kHz: 19.0 % de las celdas con senal
+     96 kbit/s: ancho de banda efectivo 21.5 kHz; huecos espectrales sobre 4 kHz: 10.2 % de las celdas con senal
+    128 kbit/s: ancho de banda efectivo 22.5 kHz; huecos espectrales sobre 4 kHz: 1.7 % de las celdas con senal
+    192 kbit/s: ancho de banda efectivo 22.5 kHz; huecos espectrales sobre 4 kHz: 0.1 % de las celdas con senal
+(d) Estimulos de la prueba de escucha generados en C:\Users\PC\Desktop\MT417_L34\parte1_mp3\..\datos\escucha\estimulos
+    Respuestas de 5 oyente(s): JD, KM, MA, MF, PS
+    senal          condicion     n    media   desv.   IC 95 %
+    tono           referencia    1    85.0     0.0   +-  0.0
+    tono           ancla         1    88.0     0.0   +-  0.0
+    tono           propio_64     1    83.0     0.0   +-  0.0
+    tono           propio_96     1    84.0     0.0   +-  0.0
+    tono           propio_128    1    85.0     0.0   +-  0.0
+    tono           propio_192    1    85.0     0.0   +-  0.0
+    tono           lame_64       1    84.0     0.0   +-  0.0
+    musica         referencia    5    82.8     5.8   +-  7.3
+    musica         ancla         5     4.4     1.3   +-  1.7
+    musica         propio_64     5    77.6    10.0   +- 12.5
+    musica         propio_96     5    83.8     7.9   +-  9.8
+    musica         propio_128    5    85.4     5.4   +-  6.7
+    musica         propio_192    5    82.8    12.3   +- 15.3
+    musica         lame_64       5    82.8    11.3   +- 14.0
+    transitorios   referencia    5    80.6     7.8   +-  9.7
+    transitorios   ancla         5     7.4     3.4   +-  4.2
+    transitorios   propio_64     5    81.6     8.8   +- 10.9
+    transitorios   propio_96     5    82.8     5.6   +-  7.0
+    transitorios   propio_128    5    81.4     9.8   +- 12.1
+    transitorios   propio_192    5    82.0     6.3   +-  7.9
+    transitorios   lame_64       5    82.6     6.2   +-  7.7
+    Oyente JD        : referencia oculta 81, ancla 5 (media)
+    Oyente KM        : referencia oculta 86, ancla 6 (media)
+    Oyente MA        : referencia oculta 74, ancla 4 (media)
+    Oyente MF        : referencia oculta 78, ancla 6 (media)
+    Oyente PS        : referencia oculta 88, ancla 35 (media)
+(e) senal          tasa   bytes propio/LAME    SNR propio/LAME (dB)   SNRseg propio/LAME (dB)   NMR propio/LAME (dB)
+    tono            64     23824 /   30063       37.21 /  25.99          40.36 /  26.00           13.55 /  11.28
+    tono            96     35736 /   42184       64.31 /  26.03          64.38 /  26.03            4.85 /   6.01
+    tono           128     47648 /   54305       68.78 /  26.02          68.83 /  26.02            0.47 /   1.93
+    tono           192     71472 /   78546       75.59 /  30.46          75.66 /  30.46           -5.75 /  -5.00
+    musica          64     79831 /   86070       16.64 /  15.13          16.70 /  14.96           -4.00 /  -3.69
+    musica          96    119746 /  126194       24.72 /  21.33          24.57 /  21.32           -8.26 /  -6.93
+    musica         128    159661 /  166318       29.83 /  24.09          29.71 /  24.04          -11.80 /  -9.20
+    musica         192    239491 /  246566       37.40 /  29.53          37.32 /  29.48          -18.75 / -14.66
+    transitorios    64     79831 /   86070       13.42 /  14.78          17.26 /  16.06            4.01 /   2.60
+    transitorios    96    119746 /  126194       20.20 /  20.73          23.75 /  20.16            0.22 /  -1.33
+    transitorios   128    159661 /  166318       26.90 /  23.42          28.86 /  22.73           -3.15 /  -3.50
+    transitorios   192    239491 /  246566       35.47 /  28.99          36.61 /  28.34           -8.26 /  -9.01
+    LAME a 64 kbit/s, musica: ancho de banda efectivo 16.0 kHz
+    LAME a 64 kbit/s, transitorios: ancho de banda efectivo 16.0 kHz
+(f) Codificador (musica, 128 kbit/s), % del tiempo por bloque:
+      Banco polifasico               3.3 %
+      Modelo psicoacustico          11.0 %
+      MDCT                           3.1 %
+      Reduccion de alias             1.6 %
+      Cuantif. y Huffman (lazos)    56.8 %
+      Formateo del flujo            17.1 %
+    Decodificador, % del tiempo por bloque:
+      Huffman                       25.1 %
+      Recuantificacion               5.3 %
+      Reconstruccion de alias        4.3 %
+      IMDCT                          8.9 %
+      Banco de sintesis             30.3 %
+      Cabeceras, inf. lateral y resto  26.1 %
+    Sin perfilador: codificar 10.0 s de audio toma 2.04 s (factor de tiempo real 4.9x); decodificar toma 0.76 s (13.0x)
+    El decodificador es 2.7 veces mas rapido que el codificador.
+diary off

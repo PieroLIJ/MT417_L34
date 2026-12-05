@@ -1,0 +1,26 @@
+Senales de prueba del Laboratorio 3-4 (MT417)
+=============================================
+
+tono.wav
+    Generada por el codigo (senal_prueba.m): tono de 1 kHz de amplitud 0.5 con ruido blanco a -70 dB.
+    44.1 kHz, mono, 16 bits, 3 s.
+
+musica.wav   (fragmento musical denso)
+    Rise Against - "Prayer of the Refugee" (The Sufferer & the Witness, 2006), del minuto 2:10 al 2:22 (seccion instrumental: guitarras, bajo y bateria).
+    Fuente: paquete de pistas separadas para Clone Hero (7 archivos .opus a 48 kHz, unos 70 kbit/s cada uno).
+    Proceso: suma de las 7 pistas, mezcla a mono, remuestreo a 44.1 kHz, ajuste de ganancia para evitar
+    saturacion, fundidos de 20-30 ms en los extremos, 16 bits.
+    Nota: la fuente ya paso por un codec con perdida (Opus); no es un original sin comprimir.
+
+transitorios.wav   (fragmento con transitorios marcados)
+    "castanets dry.wav" de Satoration, freesound.org (sonido 57299), licencia Creative Commons Attribution 4.0.
+    Original: 44.1 kHz, estereo, 24 bits, 35 s. Convertido a 16 bits. El codificador usa el canal izquierdo.
+
+697891__bainmack__heavy_rock_short33.wav   (ya no se usa; fue el primer fragmento musical)
+    "Heavy_rock_short33.wav" de bainmack, freesound.org (sonido 697891), licencia Creative Commons 0.
+
+lame/<senal>_<tasa>.mp3   (codificador maduro de referencia, solo para el Problema 6e)
+    Los primeros 10 s de cada senal (canal izquierdo, mono, 44.1 kHz, 16 bits) codificados con
+    LAME 3.100 a traves de FFmpeg 6.1.1, a tasa constante de 64, 96, 128 y 192 kbit/s:
+        ffmpeg -i <senal>_mono.wav -ac 1 -ar 44100 -c:a libmp3lame -b:a <tasa>k -write_xing 0 <senal>_<tasa>.mp3
+    No interviene en el flujo de codificacion propio; solo se decodifica para comparar.

@@ -1,0 +1,51 @@
+PROBLEMA 9(a): ganancia configurada frente a ganancia real de la cascada en f0
+
+ fs = 16000 Hz, bandas 200 / 1000 / 4000 Hz, Q = 0.707
+  configuracion           f0 (Hz)  config (dB)    real (dB) error (dB)
+  graves +12                  200        12.00         6.00      -6.00
+  medios +12                 1000        12.00        12.00      -0.00
+  agudos +12                 4000        12.00         6.00      -6.00
+  las tres +12                200        12.00         7.17      -4.83
+  las tres +12               1000        12.00        12.05       0.05
+  las tres +12               4000        12.00         7.18      -4.82
+  +12/-12/+12                 200        12.00         4.83      -7.17
+  +12/-12/+12                1000       -12.00       -11.95       0.05
+  +12/-12/+12                4000        12.00         4.82      -7.18
+
+ fs = 44100 Hz, bandas 200 / 1000 / 8000 Hz, Q = 0.707
+  configuracion           f0 (Hz)  config (dB)    real (dB) error (dB)
+  graves +12                  200        12.00         6.00      -6.00
+  medios +12                 1000        12.00        12.00      -0.00
+  agudos +12                 8000        12.00         6.00      -6.00
+  las tres +12                200        12.00         7.19      -4.81
+  las tres +12               1000        12.00        12.03       0.03
+  las tres +12               8000        12.00         6.39      -5.61
+  +12/-12/+12                 200        12.00         4.81      -7.19
+  +12/-12/+12                1000       -12.00       -11.97       0.03
+  +12/-12/+12                8000        12.00         5.61      -6.39
+
+ Cascada: max | dB(H1*H2*H3) - (dB(H1)+dB(H2)+dB(H3)) | = 7.11e-15 dB
+ Shelving: alpha(S=1) = 2.014640e-02, alpha(Q=0.707) = 2.014945e-02, diferencia relativa 1.51e-04 (Q = 1/sqrt(2) da igualdad exacta)
+
+PROBLEMA 9(b): high-shelf de 8 kHz con fs = 16 kHz (w0 = pi)
+ alpha = sin(pi)/(2Q) = 8.66e-17
+ b = [1.000000 2.000000 1.000000]
+ a = [1.000000 2.000000 1.000000]
+ max |H(f)|_dB con +12 dB = Inf dB (el cero y el polo en z = -1 se cancelan: H(z) = 1)
+ Solucion elegida: con fs = 16 kHz los agudos se desplazan a fs/4 = 4 kHz; con fs = 44.1 kHz se usa 8 kHz.
+
+PROBLEMA 9(c): preatenuacion para no saturar (pico de |H| total)
+ fs = 16000 Hz
+  ganancias         pico (dB)
+  [12 0 0]              12.00   -> preatenuacion 12.00 dB
+  [0 12 0]              12.00   -> preatenuacion 12.00 dB
+  [0 0 12]              12.00   -> preatenuacion 12.00 dB
+  [12 12 12]            12.05   -> preatenuacion 12.05 dB
+  [12 -12 12]           12.00   -> preatenuacion 12.00 dB
+ fs = 44100 Hz
+  ganancias         pico (dB)
+  [12 0 0]              12.00   -> preatenuacion 12.00 dB
+  [0 12 0]              12.00   -> preatenuacion 12.00 dB
+  [0 0 12]              12.00   -> preatenuacion 12.00 dB
+  [12 12 12]            12.03   -> preatenuacion 12.03 dB
+  [12 -12 12]           12.00   -> preatenuacion 12.00 dB
