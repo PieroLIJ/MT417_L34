@@ -1,0 +1,28 @@
+MT417 - Laboratorio 3-4 - Parte I (codificador MP3 en MATLAB)
+Contenido: Problemas 1, 2 y 3.
+
+COMO USARLO
+1. Descomprime el zip dentro de la carpeta de tu repositorio. Debe quedar:
+       tu_repo/parte1_mp3/      <- todo el codigo (.m) y la carpeta tablas/
+       tu_repo/datos/           <- se crea sola al ejecutar; aqui van tus .wav
+2. Abre MATLAB (R2021b o superior), abre parte1_mp3/main_parte1.m y pulsa Run (F5).
+   Si MATLAB pregunta, elige "Add to Path" o "Change Folder".
+3. En la ventana de comandos salen las mediciones de cada inciso.
+   Las figuras (PDF y PNG) quedan en datos/resultados/p1, p2 y p3.
+4. Copia en datos/ tus senales reales, mono o estereo, a 44.1 kHz y 16 bits:
+       musica.wav          fragmento musical denso (10 a 20 s)
+       transitorios.wav    castanuelas, percusion seca o aplauso
+   tono.wav se genera solo. Vuelve a ejecutar main_parte1.m.
+
+ARCHIVOS PRINCIPALES
+   main_parte1.m          ejecuta todo
+   problema1.m ... 3.m    un script por problema: imprime numeros y guarda figuras
+   mp3_config.m           tablas y constantes;  mp3_state_init.m: memorias
+   polyphase_analysis.m / polyphase_synthesis.m     Problema 1
+   psymodel2.m, psy_*.m                             Problema 2
+   hybrid_mdct.m, alias_reduction.m (+ inversas)    Problema 3
+   tablas/                tablas normativas transcritas (verificar contra la norma)
+
+PENDIENTE
+   Problema 4 (cuantificacion y Huffman), 5 (flujo de bits y decodificador), 6 (evaluacion).
+   El inciso 3(f) es provisional hasta tener el Problema 4.
