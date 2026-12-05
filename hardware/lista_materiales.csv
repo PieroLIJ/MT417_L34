@@ -1,0 +1,12 @@
+componente,referencia_fabricante,cantidad,costo_soles_referencial
+ESP32 DevKit (modulo ESP32-WROOM-32),Espressif,1,32
+Microfono MEMS INMP441,TDK InvenSense,1,18
+Amplificador clase D MAX98357A,Analog Devices,1,15
+Altavoz,generico,1,7
+Modulo microSD (SPI) + tarjeta,generico,1,17
+OLED I2C 0.96 in,generico (SSD1306/SH1106),1,18
+Potenciometros,generico,3,6
+Pulsadores,generico,3,2
+Fuente de protoboard HW-131 (5 V),generico,1,6
+Protoboard y cables,generico,1,10
+TOTAL,,,131
