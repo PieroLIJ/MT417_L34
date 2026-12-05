@@ -12,3 +12,7 @@ Codificador MP3 en MATLAB (Parte I) y sistema de audio con ESP32 (Parte II). Pro
 | `mp3_sd/` | Script `subir_sd.ps1` y MP3 de prueba |
 
 Autores: Piero Suarez Romero, Kevin Joseph Martinez Robles, Manuel Fernandez Acevedo.
+
+## Video de demostracion
+
+[VIDEO/MT417_L34_demo.mp4](VIDEO/MT417_L34_demo.mp4) (4 min 13 s): monitor con ecualizador, grabacion, reproduccion WAV/ADPCM/MP3 y resultados clave.

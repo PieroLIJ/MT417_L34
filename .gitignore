@@ -11,3 +11,6 @@ Rise Against*/
 mp3_sd/a128.mp3
 mp3_sd/a320.mp3
 mp3_sd/v128.mp3
+# clips originales y archivos temporales del video
+_tmp_video/
+VIDEO/WhatsApp*
