@@ -1,0 +1,7 @@
+# Intenta inicializar la PSRAM y sigue adelante si el modulo no la tiene (WROOM)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+# Estadisticas de tiempo de ejecucion por tarea (comando CPU)
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y

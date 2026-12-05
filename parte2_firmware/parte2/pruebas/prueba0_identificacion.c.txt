@@ -1,0 +1,49 @@
+/* Prueba 0: identifica el modulo ESP32 y la memoria disponible.
+ * No necesita ningun componente conectado: solo la placa por USB.
+ * Abra el monitor serie a 115200 baudios. */
+#include <stdio.h>
+#include "sdkconfig.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_chip_info.h"
+#include "esp_system.h"
+#include "esp_heap_caps.h"
+#include "esp_idf_version.h"
+#if CONFIG_SPIRAM
+#include "esp_psram.h"
+#endif
+
+void app_main(void)
+{
+    esp_chip_info_t chip;
+    esp_chip_info(&chip);
+
+    while (1) {
+        printf("\n===== MT417 L3-4, prueba 0: identificacion del modulo =====\n");
+        printf("ESP-IDF            : %s\n", esp_get_idf_version());
+        printf("Modelo de chip     : %s (codigo %d)\n",
+               chip.model == CHIP_ESP32 ? "ESP32 (Xtensa LX6)" : "OTRO: no es el ESP32 original",
+               (int)chip.model);
+        printf("Nucleos            : %d\n", (int)chip.cores);
+        printf("Revision           : %d.%d\n", (int)(chip.revision / 100), (int)(chip.revision % 100));
+        printf("WiFi / BT / BLE    : %s / %s / %s\n",
+               (chip.features & CHIP_FEATURE_WIFI_BGN) ? "si" : "no",
+               (chip.features & CHIP_FEATURE_BT) ? "si" : "no",
+               (chip.features & CHIP_FEATURE_BLE) ? "si" : "no");
+#if CONFIG_SPIRAM
+        if (esp_psram_is_initialized()) {
+            printf("PSRAM              : SI, %u kB (modulo tipo WROVER)\n",
+                   (unsigned)(esp_psram_get_size() / 1024));
+        } else {
+            printf("PSRAM              : NO detectada (modulo tipo WROOM)\n");
+        }
+#else
+        printf("PSRAM              : sin comprobar (soporte de PSRAM desactivado en la configuracion)\n");
+#endif
+        printf("Memoria libre      : %u kB\n",
+               (unsigned)(heap_caps_get_free_size(MALLOC_CAP_8BIT) / 1024));
+        printf("Mayor bloque libre : %u kB (lo maximo que se puede reservar de una vez)\n",
+               (unsigned)(heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) / 1024));
+        vTaskDelay(pdMS_TO_TICKS(5000));
+    }
+}
